@@ -1,14 +1,18 @@
 # Deep Learning with PyTorch: From Foundations to Frontier
 
-An extensive, self-paced deep learning course delivered as eighteen Jupyter notebooks. Every notebook
-is a full lecture: long-form explanations in Markdown, the mathematics derived step by step, and
-runnable PyTorch code for every concept, followed by experiments, exercises with worked solutions,
-a summary and further reading.
+An extensive, self-paced deep learning course delivered as eighteen lecture notebooks and six
+shorter applied notebooks. Every notebook is a full lecture: long-form explanations in Markdown, the
+mathematics derived step by step, and runnable PyTorch code for every concept, followed by
+experiments, exercises with worked solutions, a summary and further reading.
 
 The course starts from the mathematics and builds neural networks in pure NumPy before introducing
 PyTorch, then progresses through modern computer vision, sequence models and Transformers, Hugging
 Face fine-tuning, generative models (VAEs, GANs, diffusion), reinforcement learning, and finally the
 engineering side: efficient training, deployment, interpretability and robustness, and a capstone.
+
+The applied notebooks (18 to 23) take these methods to data the lecture notebooks do not cover,
+tables, real time series and molecules, and add two skills that decide most projects: adapting a
+pretrained model, and measuring the result with honest statistics.
 
 ## Contents
 
@@ -32,8 +36,49 @@ engineering side: efficient training, deployment, interpretability and robustnes
 | 15 | [Deployment and Model Optimization](notebooks/15_deployment_and_model_optimization.ipynb) | VII · Engineering and practice | 2 h |
 | 16 | [Interpretability, Robustness and Uncertainty](notebooks/16_interpretability_robustness_uncertainty.ipynb) | VII · Engineering and practice | 2 h |
 | 17 | [Capstone Projects](notebooks/17_capstone_projects.ipynb) | VII · Engineering and practice | 1.5 h + project |
+| 18 | [Tabular Deep Learning](notebooks/18_tabular_deep_learning.ipynb) | VIII · Applied deep learning and evaluation | 1 h |
+| 19 | [Time-Series Forecasting on Real Data](notebooks/19_time_series_forecasting.ipynb) | VIII · Applied deep learning and evaluation | 1 h |
+| 20 | [Graph Neural Networks for Molecules](notebooks/20_graph_neural_networks_for_molecules.ipynb) | VIII · Applied deep learning and evaluation | 1 h |
+| 21 | [Fine-Tuning Playbook: From Full Fine-Tuning to LoRA](notebooks/21_fine_tuning_playbook.ipynb) | VIII · Applied deep learning and evaluation | 1 h |
+| 22 | [Evaluation Metrics and Statistical Confidence](notebooks/22_evaluation_metrics_and_confidence.ipynb) | VIII · Applied deep learning and evaluation | 1 h |
+| 23 | [Evaluating Generated Text and LLM Judges](notebooks/23_evaluating_generated_text.ipynb) | VIII · Applied deep learning and evaluation | 55 min |
 
 Times are for reading and running the notebook; exercises take extra.
+
+### Part VIII: the applied notebooks
+
+Notebooks 18 to 23 can be read in any order once the notebooks they build on are covered, with one
+exception: Notebook 23 builds on Notebook 22.
+
+| # | Builds on | Data, downloaded on first use | Extra packages |
+|---|-----------|-------------------------------|----------------|
+| 18 | 04, 05 | Adult census income (UCI) | optional: `tabicl` or `tabpfn` |
+| 19 | 04, 05; 09 helps | Monthly antidiabetic drug sales in Australia (`a10`); ETTh1 electricity transformer data | `statsmodels` (one baseline is skipped without it); optional: `chronos-forecasting` |
+| 20 | 04, 05; 06 helps | ESOL water solubility of 1,128 molecules | `rdkit` (required) |
+| 21 | 09, 10 | Three novels by Jane Austen; Tiny Shakespeare | none (one optional cell uses `peft` and `transformers`) |
+| 22 | 04, 05 | Adult census income; the digits bundled with scikit-learn | none |
+| 23 | 10, 22 | SummEval expert ratings and published GPT-4 judge outputs | optional: `openai` |
+
+Two packages are not part of the course environment. Install them once:
+
+```bash
+pip install rdkit statsmodels
+```
+
+The data files total about 30 MB. They are fetched from public GitHub repositories
+(`jbrownlee/Datasets`, `selva86/datasets`, `zhouhaoyi/ETDataset`, `deepchem/deepchem`,
+`nltk/nltk_data`, `karpathy/char-rnn`, `nlpyang/geval`) and are not part of this repository; each
+keeps its own license. If a download fails, the notebook says so and continues with a small built-in
+stand-in, so every cell still runs, but the numbers then differ from the text.
+
+Optional cells are marked as such. They load a pretrained model (TabICL or TabPFN, Chronos,
+DistilGPT-2) or send one request to a judge model through an OpenAI-compatible endpoint, and they
+report a missing package or a failed download instead of stopping the notebook.
+
+These notebooks were written as the practicals of the *Deep Learning Visual Lab*, an interactive
+four-week companion course to this repository. Where their text mentions "Unit N" or "the Visual
+Lab", it refers to that course, which is not part of this repository. The notebooks are complete
+without it.
 
 ## Setup
 
@@ -73,6 +118,7 @@ different CUDA build.
 - **Data.** Datasets download automatically into the `data/` folder the first time they are used
   (MNIST, FashionMNIST, CIFAR-10, Tiny Shakespeare, small Hugging Face datasets and models).
   Notebooks that need a download fall back to built-in data when they are offline.
+  Notebooks 18 to 23 fetch small public files from GitHub in the same way (see Part VIII above).
 - **Exercises.** Each notebook ends with graded exercises and fully worked solutions. Try the
   exercise before opening the solution cell.
 - **Reproducibility.** All notebooks seed Python, NumPy and PyTorch. GPU kernels are still not
@@ -95,6 +141,10 @@ different CUDA build.
 
 **Sixteen weeks (one notebook per week, capstone in the last two weeks).**
 
+Notebooks 18 to 23 are not part of these schedules. Each takes about an hour plus exercises. They fit
+as two further weeks at any point after Notebook 10: 18, 19 and 20 in one week, 21, 22 and 23 in the
+other.
+
 ## Troubleshooting
 
 - `torch.cuda.is_available()` returns `False`: update the NVIDIA driver, confirm that `pip show torch`
@@ -115,6 +165,16 @@ between ten seconds and about three and a half minutes per notebook. The full-bu
 accuracies as expectations rather than measurements. Each notebook was also independently reviewed
 for mathematical correctness, code correctness and references after it was written.
 
+Notebooks 18 to 23 were added in December 2026 and checked separately. Each was executed top to
+bottom with `FAST_RUN = True` on a CPU-only machine (Python 3.13, PyTorch 2.15, scikit-learn 1.9,
+RDKit 2026.09, statsmodels 0.15) and completed without errors; these fast runs take between six
+seconds and about two and a half minutes. They were not executed with the full budget, on a GPU, or
+with the PyTorch 2.14 that the environment files pin, and their optional cells were not executed.
+The eight download addresses were tested and returned the files used in these runs. The commentary
+in these notebooks describes the results of the fast runs: with the full budget the numbers will
+differ, and close comparisons may change their order. They did not go through the independent
+review described above.
+
 ## Layout
 
 ```
@@ -123,5 +183,5 @@ deep-learning-course/
   environment.yml        # conda environment, CUDA build of PyTorch
   environment-cpu.yml    # CPU-only variant
   data/                  # created automatically, datasets download here
-  notebooks/             # the eighteen lecture notebooks
+  notebooks/             # the eighteen lecture notebooks (00-17) and six applied notebooks (18-23)
 ```
